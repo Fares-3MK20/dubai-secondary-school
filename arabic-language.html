@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Language - Dubai Secondary School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .course-header { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; padding: 3rem 20px; text-align: center; }
+        .course-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .teacher-info { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; max-width: 600px; margin: 1.5rem auto 0; display: inline-block; }
+        .teacher-info p { margin: 0.5rem 0; }
+        .lessons-container { max-width: 1200px; margin: 0 auto; padding: 3rem 20px; }
+        .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .lesson-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; border-top: 4px solid #ef4444; }
+        .lesson-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .lesson-number { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; padding: 1rem; text-align: center; font-size: 2rem; font-weight: 700; }
+        .lesson-content { padding: 1.5rem; }
+        .lesson-content h3 { color: #ef4444; margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .lesson-content p { color: #666; font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5; }
+        .lesson-topics { background: #fef2f2; padding: 1rem; border-radius: 5px; margin-bottom: 1rem; }
+        .lesson-topics h4 { color: #333; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .lesson-topics ul { list-style: none; padding-left: 0; }
+        .lesson-topics li { color: #666; font-size: 0.85rem; padding: 0.3rem 0; padding-left: 1.5rem; position: relative; }
+        .lesson-topics li::before { content: '✓'; position: absolute; left: 0; color: #ef4444; font-weight: bold; }
+        .lesson-btn { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 5px; cursor: pointer; transition: transform 0.3s; width: 100%; font-weight: 600; }
+        .lesson-btn:hover { transform: scale(1.02); }
+        .back-btn { background: #ef4444; color: white; padding: 0.7rem 1.5rem; border-radius: 5px; text-decoration: none; display: inline-block; margin: 2rem 0 0 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="container"><div class="nav-brand"><h1>🎓 Dubai Secondary School</h1></div><ul class="nav-menu"><li><a href="index.html">Home</a></li><li><a href="index.html#courses">Courses</a></li><li><a href="index.html#teachers">Teachers</a></li><li><a href="login.html" class="login-btn">Login</a></li></ul></div></nav>
+    <div class="course-header"><h1>🇦🇪 Arabic Language Course</h1><div class="teacher-info"><p><strong>👨‍🏫 Teacher:</strong> Tr. Mahmoud Hamed</p><p><strong>📚 Level:</strong> Secondary School</p><p><strong>⏱️ Duration:</strong> Full Academic Year</p><p><strong>📊 Credits:</strong> 3 Credits</p></div></div>
+    <div class="lessons-container"><h2>Course Lessons</h2><div class="lessons-grid"><div class="lesson-card"><div class="lesson-number">Lesson 1</div><div class="lesson-content"><h3>Arabic Alphabet & Writing</h3><p>Master Arabic letters, vowels, and proper writing technique.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Alphabet System</li><li>Letter Forms</li><li>Vowel Marks</li><li>Writing Practice</li></ul></div><button class="lesson-btn">View Lesson</button></div></div><div class="lesson-card"><div class="lesson-number">Lesson 2</div><div class="lesson-content"><h3>Modern Standard Arabic</h3><p>Learn formal Arabic used in media and literature.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Formal Grammar</li><li>Verb Conjugation</li><li>Sentence Construction</li><li>News & Media</li></ul></div><button class="lesson-btn">View Lesson</button></div></div><div class="lesson-card"><div class="lesson-number">Lesson 3</div><div class="lesson-content"><h3>Classical Arabic Literature</h3><p>Explore classical and contemporary Arabic poetry and prose.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Classical Poetry</li><li>Literary Analysis</li><li>Prose Works</li><li>Cultural Context</li></ul></div><button class="lesson-btn">View Lesson</button></div></div><div class="lesson-card"><div class="lesson-number">Lesson 4</div><div class="lesson-content"><h3>Spoken Arabic Dialects</h3><p>Understand regional Arabic dialects and colloquial speech.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Gulf Dialect</li><li>Levantine Arabic</li><li>Egyptian Arabic</li><li>Cultural Expressions</li></ul></div><button class="lesson-btn">View Lesson</button></div></div><div class="lesson-card"><div class="lesson-number">Lesson 5</div><div class="lesson-content"><h3>Arabic Morphology</h3><p>Study word structure and grammatical patterns.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Root System</li><li>Word Patterns</li><li>Derivatives</li><li>Grammar Rules</li></ul></div><button class="lesson-btn">View Lesson</button></div></div><div class="lesson-card"><div class="lesson-number">Lesson 6</div><div class="lesson-content"><h3>Arabic Communication Skills</h3><p>Develop speaking, listening, and writing proficiency.</p><div class="lesson-topics"><h4>Topics Covered:</h4><ul><li>Conversation Practice</li><li>Listening Comprehension</li><li>Writing Essays</li><li>Presentation Skills</li></ul></div><button class="lesson-btn">View Lesson</button></div></div></div><a href="index.html#courses" class="back-btn">← Back to Courses</a></div><footer class="footer"><div class="container"><p>&copy; 2026 Dubai Secondary School - Education AI. All rights reserved.</p></div></footer></body></html>

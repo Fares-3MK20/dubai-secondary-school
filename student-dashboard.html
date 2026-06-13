@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Dubai Secondary School</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🎓 Dubai Secondary School - Student Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><span id="userName">Student</span></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="#" onclick="showSection('overview')" class="active">Overview</a></li>
+                <li><a href="#" onclick="showSection('courses')">My Courses</a></li>
+                <li><a href="#" onclick="showSection('assignments')">Assignments</a></li>
+                <li><a href="#" onclick="showSection('grades')">Grades</a></li>
+                <li><a href="#" onclick="showSection('schedule')">Schedule</a></li>
+            </ul>
+        </aside>
+        <main class="dashboard-content">
+            <section id="overview" class="dashboard-section active">
+                <h2>Welcome to Your Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Active Courses</h3><p class="stat-number" id="activeCourses">0</p></div>
+                    <div class="stat-card"><h3>Pending Assignments</h3><p class="stat-number" id="pendingAssignments">0</p></div>
+                    <div class="stat-card"><h3>Current GPA</h3><p class="stat-number" id="currentGPA">0.0</p></div>
+                </div>
+            </section>
+            <section id="courses" class="dashboard-section"><h2>My Courses</h2><div class="courses-list" id="coursesList"><p>Loading courses...</p></div></section>
+            <section id="assignments" class="dashboard-section"><h2>Assignments</h2><div class="assignments-list" id="assignmentsList"><p>Loading assignments...</p></div></section>
+            <section id="grades" class="dashboard-section"><h2>My Grades</h2><div class="grades-table" id="gradesTable"><p>Loading grades...</p></div></section>
+            <section id="schedule" class="dashboard-section"><h2>Class Schedule</h2><div class="schedule-table" id="scheduleTable"><p>Loading schedule...</p></div></section>
+        </main>
+    </div>
+    <script>
+        let studentId = localStorage.getItem('userId');
+        let token = localStorage.getItem('token');
+        window.addEventListener('load', () => { if (!token) window.location.href = 'login.html'; loadStudentData(); });
+        async function loadStudentData() {
+            try {
+                const studentRes = await fetch(`/api/students/${studentId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const student = await studentRes.json();
+                document.getElementById('userName').textContent = student.name;
+                const coursesRes = await fetch(`/api/students/${studentId}/courses`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const courses = await coursesRes.json();
+                displayCourses(courses);
+                const gradesRes = await fetch(`/api/students/${studentId}/grades`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const grades = await gradesRes.json();
+                displayGrades(grades);
+            } catch (err) { console.error(err); }
+        }
+        function displayCourses(courses) {
+            document.getElementById('activeCourses').textContent = courses.length;
+            let html = '<div class="course-grid">';
+            courses.forEach(course => { html += `<div class="course-card"><h3>${course.name}</h3><p>Code: ${course.code}</p><p>Teacher: ${course.teacher.name}</p><p>Time: ${course.schedule.day} at ${course.schedule.time}</p></div>`; });
+            html += '</div>';
+            document.getElementById('coursesList').innerHTML = html;
+        }
+        function displayGrades(grades) {
+            let html = '<table class="table"><thead><tr><th>Course</th><th>Midterm</th><th>Final</th><th>Total</th><th>Grade</th></tr></thead><tbody>';
+            grades.forEach(grade => { html += `<tr><td>${grade.course.name}</td><td>${grade.midterm || '-'}</td><td>${grade.final || '-'}</td><td>${grade.totalGrade || '-'}</td><td>${grade.letterGrade || '-'}</td></tr>`; });
+            html += '</tbody></table>';
+            document.getElementById('gradesTable').innerHTML = html;
+        }
+        function showSection(section) { document.querySelectorAll('.dashboard-section').forEach(el => el.classList.remove('active')); document.getElementById(section).classList.add('active'); document.querySelectorAll('.sidebar a').forEach(el => el.classList.remove('active')); event.target.classList.add('active'); }
+        function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+    </script>
+</body>
+</html>

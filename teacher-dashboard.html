@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Dubai Secondary School</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><h1>🎓 Dubai Secondary School - Teacher Portal</h1></div>
+            <ul class="nav-menu"><li><a href="index.html">Home</a></li><li><a href="#" onclick="logout()">Logout</a></li></ul>
+        </div>
+    </nav>
+    <main class="container" style="padding: 2rem 20px 4rem;">
+        <h2>Teacher Dashboard</h2>
+        <p>Manage classes, assignments, and student progress here.</p>
+    </main>
+    <script>
+        function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+    </script>
+</body>
+</html>
